@@ -1,0 +1,14 @@
+name: hermes-ssh-gate
+version: 0.1.0
+manifest_version: 2
+api_version: 1
+requires_hermes: ">=1.0.8"
+description: >-
+  Let your Hermes agent run commands over SSH on your machines, only while you allow it. Add devices and open
+  sessions from a Desktop page with each machine's password, and pick how long a session stays open; the
+  agent's tool cannot open or extend one. No password or key is stored.
+author: lvgvs
+license: MIT
+tags: [ssh, homelab, security, proxmox]
+provides_tools:
+  - ssh_gate
