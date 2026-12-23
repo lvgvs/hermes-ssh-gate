@@ -96,7 +96,21 @@ function AddDeviceCard({ ctx, run, busy, onAdded }) {
   })
 }
 
-function HostKeyCard({ api, st, run, busy }) {
+function CopyButton({ ctx, text }) {
+  const [label, setLabel] = useState('Copy command')
+  const copy = async () => {
+    let ok = false
+    try { ok = await ctx.os.writeClipboard(text) } catch (_) { ok = false }
+    if (!ok) {
+      try { await navigator.clipboard.writeText(text); ok = true } catch (_) { ok = false }
+    }
+    setLabel(ok ? 'Copied' : 'Copy failed')
+    setTimeout(() => setLabel('Copy command'), 2000)
+  }
+  return jsx(Button, { variant: 'outline', size: 'xs', onClick: copy, children: label })
+}
+
+function HostKeyCard({ ctx, api, st, run, busy }) {
   const [key, setKey] = useState(null)
   const scan = () => run(async () => {
     const r = await api('/hostkey/scan', { method: 'POST', timeoutMs: 40_000 })
@@ -119,7 +133,13 @@ function HostKeyCard({ api, st, run, busy }) {
           children: [
             jsx('div', { className: 'sg-mono', children: `${key.type}  ${key.fingerprint}` }),
             jsx('div', { className: 'sg-label', style: { marginTop: 8 }, children: 'Run this in the server\'s own console (on Proxmox: web UI → your node → Shell). The fingerprint must be exactly the same:' }),
-            jsx('div', { className: 'sg-mono', children: key.verify_command })
+            jsxs('div', {
+              className: 'sg-row',
+              children: [
+                jsx('span', { className: 'sg-mono', children: key.verify_command }),
+                jsx(CopyButton, { ctx, text: key.verify_command })
+              ]
+            })
           ]
         })
         : null,
@@ -213,7 +233,7 @@ function DevicePanel({ ctx, st, run, busy, now, onRemoved }) {
       ]
     }, 'alert'))
   }
-  if (!st.trusted) parts.push(jsx(HostKeyCard, { api, st, run, busy }, 'hostkey'))
+  if (!st.trusted) parts.push(jsx(HostKeyCard, { ctx, api, st, run, busy }, 'hostkey'))
   else if (st.open) parts.push(jsx(SessionCard, { api, st, run, busy, now }, 'session'))
   else parts.push(jsx(OpenCard, { api, run, busy }, 'open'))
 
