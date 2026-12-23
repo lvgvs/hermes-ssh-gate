@@ -83,6 +83,10 @@ hermes gateway restart
 
 Adding or removing devices later needs no restart. The agent sees the change on its next call.
 
+## Update
+
+On Hermes Agent 1.0.8, updating the plugin from the plugins page refreshes only the agent part on the gateway. The SSH Gate page on your computer stays on the version you first installed. To update the page as well, run **Install from Git** again with the same URL and **Force reinstall** turned on, then reload the page.
+
 ## Set up a device
 
 1. Open **SSH Gate** in the Desktop sidebar and fill in **Add a device**: a name, the host, the SSH port and the user. The name is how you and the agent refer to the device, for example `proxmox` or `nas`. It uses lowercase letters, digits and dashes.

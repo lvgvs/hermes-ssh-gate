@@ -322,7 +322,7 @@ class Session:
         os.chmod(run, 0o700)
         path = str(run / f"c-{secrets.token_hex(4)}")
         if len(path) > MAX_SOCKET_PATH:
-            path = os.path.join(tempfile.mkdtemp(prefix="pxssh-", dir="/tmp"), "c")
+            path = os.path.join(tempfile.mkdtemp(prefix="sshgate-", dir="/tmp"), "c")
         if len(path) > MAX_SOCKET_PATH:
             raise SessionError("No short enough folder for the SSH control socket.")
         return path
@@ -678,7 +678,7 @@ class Session:
         except OSError:
             pass
         parent = os.path.dirname(ctl)
-        if os.path.basename(parent).startswith("pxssh-"):
+        if os.path.basename(parent).startswith(("sshgate-", "pxssh-")):  # pxssh-: 0.1.0 and 0.1.1
             try:
                 os.rmdir(parent)
             except OSError:
