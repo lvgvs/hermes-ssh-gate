@@ -68,12 +68,14 @@ Before the first login to a device you confirm one host key on the page. From th
 **From a terminal on the gateway machine:**
 
 ```sh
-hermes plugins install lvgvs/hermes-ssh-gate --enable
+hermes plugins install lvgvs/hermes-ssh-gate --enable --force
 ```
 
 The terminal installs only the agent part. Install the page from Desktop as above.
 
-Then restart the gateway. It loads plugin backends only when it starts, and the restart briefly disconnects open chats.
+Hermes scans community plugins before installing them. This one gets a caution verdict, because it calls `ssh` and reads `authorized_keys` files, which is what it is for. To install it anyway, turn on **Force reinstall** in Desktop, or pass `--force` in the terminal. Read the findings first.
+
+The installer loads the plugin into the running gateway. If it reports that a restart is needed, run:
 
 ```sh
 hermes gateway restart
